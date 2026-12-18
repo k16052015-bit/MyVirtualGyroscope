@@ -12,9 +12,10 @@ jobs:
       - run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           python3 -c '
+          u = "https://" + "dl.google." + "com/dl/android/maven2/"
           for f in ["build.gradle", "app/build.gradle"]:
               s = open(f).read()
-              s = s.replace("google()", "maven { url \"https://dl." + "https://google.com\" }")
+              s = s.replace("google()", f"maven {{ url \"{u}\" }}")
               s = s.replace("jcenter()", "mavenCentral()")
               open(f, "w").write(s)
           '
