@@ -9,6 +9,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '11'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.3.3'
       - run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           python3 -c '
@@ -18,12 +21,8 @@ jobs:
               s = s.replace("google()", f"maven {{ url \"{u}\" }}")
               s = s.replace("jcenter()", "mavenCentral()")
               open(f, "w").write(s)
-          w = open("gradle/wrapper/gradle-wrapper.properties").read()
-          w = w.replace("gradle-2.10-all.zip", "gradle-7.3.3-all.zip").replace("gradle-2.10-bin.zip", "gradle-7.3.3-all.zip")
-          open("gradle/wrapper/gradle-wrapper.properties", "w").write(w)
           '
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
