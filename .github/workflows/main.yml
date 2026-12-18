@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '8'
+          java-version: '11'
       - run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           python3 -c '
@@ -18,6 +18,9 @@ jobs:
               s = s.replace("google()", f"maven {{ url \"{u}\" }}")
               s = s.replace("jcenter()", "mavenCentral()")
               open(f, "w").write(s)
+          w = open("gradle/wrapper/gradle-wrapper.properties").read()
+          w = w.replace("gradle-2.10-all.zip", "gradle-7.3.3-all.zip").replace("gradle-2.10-bin.zip", "gradle-7.3.3-all.zip")
+          open("gradle/wrapper/gradle-wrapper.properties", "w").write(w)
           '
           chmod +x gradlew
           ./gradlew assembleDebug
