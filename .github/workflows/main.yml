@@ -15,11 +15,13 @@ jobs:
       - run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           python3 -c '
-          u = "https://" + "dl.google." + "com/dl/android/maven2/"
+          g = "https://" + "dl.google." + "com/dl/android/maven2/"
+          m = "https://" + "maven-central.storage-download.googleapis." + "com/maven2/"
           for f in ["build.gradle", "app/build.gradle"]:
               s = open(f).read()
-              s = s.replace("google()", f"maven {{ url \"{u}\" }}")
-              s = s.replace("jcenter()", "mavenCentral()")
+              s = s.replace("google()", f"maven {{ url \"{g}\" }}")
+              s = s.replace("jcenter()", f"maven {{ url \"{m}\" }}")
+              s = s.replace("mavenCentral()", f"maven {{ url \"{m}\" }}")
               open(f, "w").write(s)
           '
           gradle assembleDebug
