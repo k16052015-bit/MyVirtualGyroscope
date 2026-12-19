@@ -279,7 +279,7 @@ if (Math.abs(dx) < 0.08f) dx = 0f;
 if (Math.abs(dy) < 0.08f) dy = 0f;
 if (Math.abs(dz) < 0.08f) dz = 0f;
 
-float[] axis_values = new float[]{dx, dz, dy};
+float[] axis_values = new float[]{dx, dy * 1.5f, dz};
             // Data constructor for virtual gyroscope
             SensorEvent event = (SensorEvent) ctor.newInstance(3);
             System.arraycopy(axis_values, 0, event.values, 0, event.values.length);
