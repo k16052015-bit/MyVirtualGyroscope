@@ -27,6 +27,8 @@ public class MySensor implements IXposedHookLoadPackage {
     private SensorEventListener gyro_listener;
     private SensorEventListener compass_listener;
     private float[] last_acc={0,0,0};
+    private float[] grav = {0, 0, 0};
+    private boolean gravInit = false;
     private float[] last_mag={0,0,0};
     private float[] last_compass={0,0,0};
     private static final String TAG = "Virtual Gyroscope";
@@ -259,7 +261,25 @@ public class MySensor implements IXposedHookLoadPackage {
             ctor.setAccessible(true);
             // Simple vectors modification for virtual gyroscope sensor values
             // use only the Y and Z axis of the accelerometer sensor
-            float[] axis_values = new float[]{acc[1],acc[2],0.0f};
+            if (!gravInit) {
+    grav[0] = acc[0];
+    grav[1] = acc[1];
+    grav[2] = acc[2];
+    gravInit = true;
+}
+grav[0] = 0.85f * grav[0] + 0.15f * acc[0];
+grav[1] = 0.85f * grav[1] + 0.15f * acc[1];
+grav[2] = 0.85f * grav[2] + 0.15f * acc[2];
+
+float dx = (acc[0] - grav[0]) * 0.35f;
+float dy = (acc[1] - grav[1]) * 0.35f;
+float dz = (acc[2] - grav[2]) * 0.35f;
+
+if (Math.abs(dx) < 0.08f) dx = 0f;
+if (Math.abs(dy) < 0.08f) dy = 0f;
+if (Math.abs(dz) < 0.08f) dz = 0f;
+
+float[] axis_values = new float[]{-dz, dy, -dx};
             // Data constructor for virtual gyroscope
             SensorEvent event = (SensorEvent) ctor.newInstance(3);
             System.arraycopy(axis_values, 0, event.values, 0, event.values.length);
