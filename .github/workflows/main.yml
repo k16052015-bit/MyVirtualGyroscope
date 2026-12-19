@@ -17,11 +17,13 @@ jobs:
           python3 -c '
           g = "https://" + "dl.google." + "com/dl/android/maven2/"
           m = "https://" + "maven-central.storage-download.googleapis." + "com/maven2/"
+          x = "https://" + "artifactory.appodeal." + "com/appodeal-public/"
+          repos = f"maven {{ url \"{g}\" }}\n        maven {{ url \"{m}\" }}\n        maven {{ url \"{x}\" }}"
           for f in ["build.gradle", "app/build.gradle"]:
               s = open(f).read()
-              s = s.replace("google()", f"maven {{ url \"{g}\" }}")
-              s = s.replace("jcenter()", f"maven {{ url \"{m}\" }}")
-              s = s.replace("mavenCentral()", f"maven {{ url \"{m}\" }}")
+              s = s.replace("google()", repos)
+              s = s.replace("jcenter()", repos)
+              s = s.replace("mavenCentral()", repos)
               open(f, "w").write(s)
           '
           gradle assembleDebug
